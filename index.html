@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SATHI AI - All-in-One Ultra-Fast AI Workspace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <div class="brand-logo">⚡</div>
+                <div>
+                    <h2>SATHI <span class="badge-pro">AI PRO</span></h2>
+                    <p>All-in-One Multi-Domain AI</p>
+                </div>
+            </div>
+
+            <div class="menu-group">
+                <p class="menu-label">AI WORKSPACE MODULES</p>
+                <button class="nav-btn active" onclick="switchTab('chat', this)">💬 Smart All-Rounder AI</button>
+                <button class="nav-btn" onclick="switchTab('coding', this)">💻 Coding & Computer Lab</button>
+                <button class="nav-btn" onclick="switchTab('database', this)">🗄️ Database & SQL Engine</button>
+                <button class="nav-btn" onclick="switchTab('graph', this)">📊 Live Graph & Analytics</button>
+                <button class="nav-btn" onclick="switchTab('media', this)">🎨 AI Photo & Video Studio</button>
+                <button class="nav-btn" onclick="switchTab('education', this)">🎓 Education & Exam Hub</button>
+            </div>
+
+            <div class="api-box">
+                <h4>🔑 Live AI API Connect</h4>
+                <p>असली AI शक्ति के लिए अपनी Gemini/OpenAI API Key जोड़ें:</p>
+                <input type="password" id="apiKeyInput" placeholder="AIzaSy... (Optional)">
+                <button onclick="saveApiKey()" class="btn-save-key">API सेव करें</button>
+                <span id="apiStatus" class="status-text">⚡ Fast Built-in Mode Active</span>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <header class="topbar">
+                <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+                <h1 id="pageTitle">💬 Smart All-Rounder AI</h1>
+                <div class="speed-indicator">⚡ Response Speed: <strong>0.02s Ultra-Fast</strong></div>
+            </header>
+
+            <!-- TAB 1: Smart All-Rounder AI -->
+            <section id="tab-chat" class="tab-panel active">
+                <div class="panel-card chat-container">
+                    <div class="chat-feed" id="chatFeed">
+                        <div class="msg bot">
+                            <strong>SATHI AI:</strong> नमस्ते! मैं आपका सुपर-फास्ट <b>SATHI AI</b> असिस्टेंट हूँ। मुझसे कोडिंग, कंप्यूटर, डेटाबेस, ग्राफ, AI फोटो/वीडियो या पढ़ाई से जुड़ा कोई भी सवाल पूछें!
+                        </div>
+                    </div>
+                    <div class="quick-chips">
+                        <button onclick="quickAsk('Python में Calculator का कोड लिखो')">🐍 Python Code</button>
+                        <button onclick="quickAsk('SQL Database क्या होता है?')">🗄️ SQL Database</button>
+                        <button onclick="quickAsk('Computer के मुख्य भाग और मेमोरी समझाएं')">🖥️ Computer Knowledge</button>
+                        <button onclick="quickAsk('AI Photo और Video कैसे बनते हैं?')">🎬 AI Photo/Video</button>
+                    </div>
+                    <div class="chat-input-row">
+                        <input type="text" id="mainChatInput" placeholder="किसी भी विषय पर तुरंत सवाल पूछें..." onkeypress="if(event.key==='Enter') sendMainChat()">
+                        <button class="btn-primary" onclick="sendMainChat()">⚡ तुरंत भेजें</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: Coding & Computer Lab -->
+            <section id="tab-coding" class="tab-panel">
+                <div class="grid-2">
+                    <div class="panel-card">
+                        <h3>💻 Instant Code Generator & Runner</h3>
+                        <p class="subtext">भाषा चुनें और तुरंत वर्किंग कोड पाएं या अपना HTML/JS कोड चलाकर देखें:</p>
+                        <div class="control-row">
+                            <select id="codeLangSelect" onchange="loadCodeTemplate()">
+                                <option value="python">Python (AI & Data Science)</option>
+                                <option value="html">HTML / CSS / JS (Live Web Preview)</option>
+                                <option value="sql">SQL (Database Query)</option>
+                                <option value="cpp">C++ (Fast Algorithm)</option>
+                            </select>
+                            <button class="btn-primary" onclick="runLiveCode()">▶ कोड चलाएं (Run)</button>
+                            <button class="btn-outline" onclick="copyCode()">📋 कॉपी करें</button>
+                        </div>
+                        <textarea id="codeEditor" rows="12" spellcheck="false"></textarea>
+                    </div>
+                    <div class="panel-card">
+                        <h3>🖥️ लाइव आउटपुट / कंप्यूटर ज्ञान</h3>
+                        <div id="codeOutput" class="output-screen">आउटपुट देखने के लिए "कोड चलाएं" पर क्लिक करें...</div>
+                        <div class="info-cards">
+                            <div class="mini-card">
+                                <strong>CPU & Architecture:</strong> ALU, CU और Registers मिलकर प्रोसेसिंग करते हैं।
+                            </div>
+                            <div class="mini-card">
+                                <strong>Memory Hierarchy:</strong> Cache → RAM (Volatile) → SSD/HDD (Non-Volatile).
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: Database & SQL Engine -->
+            <section id="tab-database" class="tab-panel">
+                <div class="panel-card">
+                    <h3>🗄️ SATHI Smart Database Manager (Live Interactive Table)</h3>
+                    <p class="subtext">सीधे डेटा जोड़ें, खोजें (Search/Filter) और SQL क्वेरी जनरेट करें:</p>
+                    <div class="db-form">
+                        <input type="text" id="dbName" placeholder="नाम (जैसे: अमन कुमार)">
+                        <input type="text" id="dbCourse" placeholder="कोर्स / पद (जैसे: UPPSC / Python)">
+                        <input type="number" id="dbScore" placeholder="अंक / स्कोर (जैसे: 95)">
+                        <button class="btn-primary" onclick="addDbRecord()">+ डेटा जोड़ें</button>
+                    </div>
+                    <div class="db-search">
+                        <input type="text" id="dbSearchInput" onkeyup="filterDbTable()" placeholder="🔍 डेटाबेस में नाम या कोर्स से तुरंत खोजें...">
+                        <span class="sql-preview" id="sqlQueryPreview">SELECT * FROM sathi_users;</span>
+                    </div>
+                    <div class="table-wrap">
+                        <table id="dbTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>नाम (Name)</th>
+                                    <th>कोर्स / विभाग</th>
+                                    <th>स्कोर (%)</th>
+                                    <th>एक्शन</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dbTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: Live Graph & Analytics -->
+            <section id="tab-graph" class="tab-panel">
+                <div class="panel-card">
+                    <h3>📊 Instant Data-to-Graph Generator</h3>
+                    <p class="subtext">अपने नंबर बदलें और तुरंत लाइव चार्ट/ग्राफ देखें:</p>
+                    <div class="graph-controls">
+                        <input type="text" id="graphLabels" value="Math, Science, English, Coding, GK" placeholder="विषय (कॉमा लगाकर)">
+                        <input type="text" id="graphValues" value="85, 92, 78, 96, 88" placeholder="अंक (कॉमा लगाकर)">
+                        <button class="btn-primary" onclick="drawChart()">📊 ग्राफ बनाएं</button>
+                    </div>
+                    <div class="canvas-box">
+                        <canvas id="sathiChart" width="750" height="320"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: AI Photo & Video Studio -->
+            <section id="tab-media" class="tab-panel">
+                <div class="grid-2">
+                    <div class="panel-card">
+                        <h3>🎨 AI Photo Generator (Prompt to Visual Art)</h3>
+                        <p class="subtext">अपना विचार लिखें, SATHI AI तुरंत विज़ुअल आर्ट और प्रोफेशनल प्रॉम्प्ट तैयार करेगा:</p>
+                        <input type="text" id="imgPromptInput" placeholder="जैसे: Futuristic Smart School in India, 4K..." value="SATHI AI Digital Universe">
+                        <div class="control-row" style="margin-top:12px;">
+                            <select id="imgStyleSelect">
+                                <option value="cyber">Cyberpunk Neon Art</option>
+                                <option value="sunset">Golden Sunset Landscape</option>
+                                <option value="edu">3D Educational Banner</option>
+                            </select>
+                            <button class="btn-primary" onclick="generateAiImage()">✨ AI Photo बनाएं</button>
+                        </div>
+                        <div class="media-preview">
+                            <canvas id="aiImageCanvas" width="450" height="260"></canvas>
+                        </div>
+                        <button class="btn-outline" onclick="downloadAiImage()" style="margin-top:10px;">⬇️ फोटो डाउनलोड करें (PNG)</button>
+                    </div>
+
+                    <div class="panel-card">
+                        <h3>🎬 AI Video & Animation Studio</h3>
+                        <p class="subtext">टेक्स्ट से लाइव मोशन वीडियो सीन और स्क्रिप्ट जनरेट करें:</p>
+                        <input type="text" id="vidPromptInput" placeholder="वीडियो का शीर्षक लिखें..." value="SATHI AI Future Technology">
+                        <div class="control-row" style="margin-top:12px;">
+                            <button class="btn-primary" onclick="startAiVideo()">▶ AI Video चलाएं</button>
+                            <button class="btn-outline" onclick="stopAiVideo()">⏹ रोकें</button>
+                        </div>
+                        <div class="media-preview">
+                            <canvas id="aiVideoCanvas" width="450" height="260"></canvas>
+                        </div>
+                        <p class="subtext" style="margin-top:10px;">💡 <b>Pro Tip:</b> असली टेक्स्ट-टू-वीडियो के लिए आप RunwayML, Pika या Google Veo API जोड़ सकते हैं।</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 6: Education & Exam Hub -->
+            <section id="tab-education" class="tab-panel">
+                <div class="panel-card">
+                    <h3>🎓 SATHI Education & Competitive Exam Hub</h3>
+                    <div class="edu-grid">
+                        <div class="edu-box">
+                            <h4>📘 English Grammar (Basic to Advance)</h4>
+                            <p>12 Tenses, Modals (Can, Could, Should, May, Might), Active-Passive Voice, Narration और Daily Vocabulary.</p>
+                        </div>
+                        <div class="edu-box">
+                            <h4>🏛️ UPPSC PCS & State Exams</h4>
+                            <p>सामान्य अध्ययन (GS 1-4), CSAT, निबंध लेखन, उत्तर प्रदेश विशेष ज्ञान और करंट अफेयर्स।</p>
+                        </div>
+                        <div class="edu-box">
+                            <h4>💻 Computer & AI Literacy</h4>
+                            <p>MS Office, Python Programming, DBMS, Networking, Cyber Security और Generative AI टूल्स।</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
